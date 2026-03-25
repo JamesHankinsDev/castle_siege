@@ -1,0 +1,17 @@
+{
+  "name": "castle-siege",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server",
+    "client",
+    "controller"
+  ],
+  "scripts": {
+    "start": "concurrently --names \"server,client,controller\" --prefix-colors \"cyan,yellow,magenta\" \"npm run start --workspace=server\" \"npm run dev --workspace=client\" \"npm run dev --workspace=controller\"",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
